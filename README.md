@@ -1,153 +1,71 @@
-# Text Detective
+# Text Detective — NLP Analysis Dashboard
 
-**Interactive NLP Text Analysis powered by spaCy**
+A modern Natural Language Processing dashboard powered by **FastAPI**, **spaCy (`en_core_web_sm`)**, and **React (Vite)**.
 
-Text Detective is a polished web application that lets you explore any piece of
-text through the lens of Natural Language Processing — entirely in your browser,
-with no external AI APIs.
+Preserves the exact calculations, metrics, tokenization, POS distribution, and NER structures from the Jupyter notebook (`nlp 5.ipynb`) while presenting a professional dark-mode dashboard interface.
 
 ---
 
-## Features
+## 🚀 Quick Launch
 
-| Feature | Description |
-|---|---|
-| **Tokenization** | Every word, punctuation mark, and whitespace element broken down |
-| **Lemmatization** | Root form of every word identified |
-| **POS Tagging** | Coarse and fine-grained part-of-speech labels |
-| **Named Entity Recognition** | Persons, organizations, locations, dates, and more |
-| **Stopword Analysis** | Identify and filter common stopwords |
-| **Text Statistics** | Counts for tokens, words, lemmas, entities, and grammar categories |
-| **Interactive Visualizations** | Four Plotly charts: POS distribution, stopword ratio, entity types, lemma frequency |
-| **Entity Visualization** | Colour-highlighted entity spans via spaCy displaCy |
-| **TXT / CSV File Upload** | Drag-and-drop or browse to upload a file for instant analysis |
-
----
-
-## Technologies
-
-```
-Python 3.10+
-spaCy 3.x  (en_core_web_sm)
-Gradio 4.x
-Pandas 2.x
-Plotly 5.x
-```
-
----
-
-## Installation
-
-### 1 — Clone the repository
-
+### 1. Backend (FastAPI + spaCy)
 ```bash
-git clone https://github.com/<your-username>/text-detective.git
-cd text-detective
-```
-
-### 2 — Create and activate a virtual environment (recommended)
-
-```bash
-python -m venv .venv
-source .venv/bin/activate      # macOS / Linux
-.venv\Scripts\activate         # Windows
-```
-
-### 3 — Install dependencies
-
-```bash
+cd NLP-Dashboard/backend
 pip install -r requirements.txt
+python3 -m spacy download en_core_web_sm
+python3 main.py
 ```
+> Running on **http://localhost:8000** (Swagger API docs at `http://localhost:8000/docs`)
 
-### 4 — Install the spaCy English model
-
+### 2. Frontend (React + Vite)
 ```bash
-python -m spacy download en_core_web_sm
+cd NLP-Dashboard/frontend
+npm install
+npm run dev
 ```
-
-> The model must be installed before running the application.
-> It is **not** included in `requirements.txt` because it is a binary data
-> package, not a Python library.
+> Running on **http://localhost:5173**
 
 ---
 
-## Run Locally
+## 📁 Directory Structure
 
-```bash
-python app.py
-```
-
-Then open your browser at:
-
-```
-http://127.0.0.1:7860
-```
-
----
-
-## Project Structure
-
-```
-text-detective/
+```text
+NLP-Dashboard/
 │
-├── app.py              # Gradio UI — entry point
-├── nlp_analyzer.py     # NLP logic (analyze_text function)
-├── requirements.txt    # Python dependencies
-├── Procfile            # Render / Heroku start command
-├── .gitignore
-├── README.md
+├── backend/
+│   ├── main.py                  # FastAPI REST API endpoints
+│   ├── nlp_analyzer.py          # Preserved NLP processing core from notebook
+│   ├── requirements.txt         # spaCy, fastapi, uvicorn, pypdf, docx, nltk
+│   └── utils/
+│       ├── __init__.py
+│       └── file_parser.py       # TXT, PDF, DOCX extraction
 │
-└── nlp 5(1).ipynb      # Original development notebook (reference only)
+├── frontend/
+│   ├── package.json             # React, Vite, Lucide dependencies
+│   ├── vite.config.js           # Server & proxy configuration
+│   ├── index.html               # Typography & SEO headers
+│   └── src/
+│       ├── App.jsx              # Main dashboard view controller
+│       ├── main.jsx             # React entry point
+│       ├── components/
+│       │   ├── Header.jsx           # Top navigation & model badge
+│       │   ├── Sidebar.jsx          # Feature navigation sidebar
+│       │   ├── InputSection.jsx     # Text input + Drag & drop uploader
+│       │   ├── OverviewStats.jsx    # Metric summary cards
+│       │   ├── EntitiesView.jsx     # NER table + displaCy style="ent" visualizer
+│       │   ├── RelationshipsView.jsx# Contextual entity relationships
+│       │   ├── POSTaggingView.jsx   # Universal & detailed POS tagging table
+│       │   ├── POSDistributionView.jsx # Interactive POS distribution chart
+│       │   ├── LemmatizationView.jsx # Token -> Lemma mapping & frequencies
+│       │   ├── StemmingView.jsx     # Porter Stemmer vs Lemma comparison
+│       │   ├── MorphologyView.jsx   # Grammatical inflections & features
+│       │   ├── DependenciesView.jsx # Horizontal-scrollable style="dep" tree
+│       │   ├── StopwordsView.jsx    # Stopword context & ratio bar
+│       │   └── ChartsSection.jsx    # Visual analytics charts grid
+│       ├── services/
+│       │   └── api.js               # REST API client
+│       └── styles/
+│           └── index.css            # Dark glassmorphic design system
+│
+└── README.md
 ```
-
----
-
-## Deployment on Render
-
-### Build Command
-
-```bash
-pip install -r requirements.txt && python -m spacy download en_core_web_sm
-```
-
-### Start Command
-
-```bash
-python app.py
-```
-
-### Environment
-
-| Setting | Value |
-|---|---|
-| Runtime | Python 3 |
-| Build Command | `pip install -r requirements.txt && python -m spacy download en_core_web_sm` |
-| Start Command | `python app.py` |
-| Port | Render injects `PORT`; the app reads `os.environ.get("PORT", 7860)` automatically |
-
-> **Note**: The application binds to `0.0.0.0` and uses the `PORT` environment
-> variable automatically, so no additional Render configuration is needed.
-
----
-
-## Usage
-
-### Option 1 — Paste text
-
-Type or paste any text into the input box and click **Analyze Text**.
-
-### Option 2 — Upload a file
-
-Drag and drop a `.txt` or `.csv` file onto the upload area, then click
-**Analyze Text**.  Text is extracted automatically and passed through the
-same analysis pipeline.
-
-### Clear
-
-Click **Clear** to reset all inputs and results.
-
----
-
-## License
-
-MIT
